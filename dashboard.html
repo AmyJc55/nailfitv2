@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NailFit — Mi Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5E9E2;
+  --beige: #EAD7CF;
+  --red: #C1121F;
+  --red-deep: #7A0C14;
+  --pink: #D36A7B;
+  --pink-light: #F2A7B3;
+  --black: #1C1C1C;
+  --gray: #8A8A8A;
+  --serif: 'Cormorant Garamond', serif;
+  --display: 'Playfair Display', serif;
+  --script: 'Great Vibes', cursive;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--black); font-family: var(--serif); min-height: 100vh; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* TOP BAR */
+.topbar {
+  background: var(--black);
+  color: var(--cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-logo { font-family: var(--script); font-size: 1.6rem; color: var(--pink-light); }
+.topbar-right { display: flex; gap: 0.8rem; align-items: center; }
+.plan-badge {
+  font-family: var(--display);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--red);
+  color: white;
+  padding: 0.2rem 0.6rem;
+}
+.topbar-avatar {
+  width: 30px; height: 30px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+}
+
+/* GREETING */
+.greeting {
+  padding: 1.8rem 1.2rem 1rem;
+  border-bottom: 1px solid rgba(193,18,31,0.1);
+}
+.greeting-sub {
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.3rem;
+}
+.greeting h1 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.greeting h1 em {
+  font-family: var(--script);
+  color: var(--red);
+  font-size: 1.2em;
+  font-style: normal;
+}
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid rgba(193,18,31,0.1);
+}
+.stat-cell {
+  padding: 1rem;
+  border-right: 1px solid rgba(193,18,31,0.1);
+  text-align: center;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--display);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.2rem;
+}
+
+/* PLAN STATUS BAR */
+.plan-bar {
+  background: var(--beige);
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(193,18,31,0.1);
+}
+.plan-info {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--gray);
+  font-style: italic;
+}
+.plan-info strong {
+  color: var(--black);
+  font-style: normal;
+  font-family: var(--display);
+  font-size: 0.75rem;
+}
+.capacity-bar {
+  height: 4px;
+  background: rgba(193,18,31,0.1);
+  border-radius: 2px;
+  margin-top: 0.4rem;
+  width: 120px;
+}
+.capacity-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  width: 34%;
+  transition: width 0.5s ease;
+}
+.upgrade-link {
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  text-decoration: none;
+  border: 1px solid var(--red);
+  padding: 0.3rem 0.7rem;
+  white-space: nowrap;
+}
+
+/* SECTION HEADER */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.2rem 0.8rem;
+}
+.section-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.section-title em {
+  font-family: var(--script);
+  color: var(--red);
+  font-size: 1.2em;
+  font-style: normal;
+}
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+/* CLIENT LIST */
+.client-list { padding: 0 1.2rem; }
+
+.client-card {
+  background: white;
+  border: 1px solid rgba(193,18,31,0.1);
+  margin-bottom: 0.8rem;
+  padding: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.client-card:hover { border-color: var(--red); }
+
+.client-avatar {
+  width: 36px; height: 36px;
+  background: var(--pink-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--red-deep);
+  flex-shrink: 0;
+}
+
+.client-info { flex: 1; min-width: 0; }
+.client-name {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+.client-meta {
+  font-size: 0.78rem;
+  color: var(--gray);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.client-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  font-family: var(--display);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+}
+.status-pill.measured { background: rgba(193,18,31,0.1); color: var(--red); }
+.status-pill.pending { background: rgba(138,138,138,0.1); color: var(--gray); }
+
+.link-btn {
+  font-family: var(--display);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+  border: 1px solid rgba(0,0,0,0.1);
+  padding: 0.2rem 0.5rem;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  border-top: 1px solid rgba(193,18,31,0.1);
+  display: flex;
+  z-index: 100;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.7rem 0.5rem;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.nav-icon {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+  opacity: 0.5;
+}
+.nav-label {
+  font-family: var(--display);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-item.active .nav-label { color: var(--red); }
+
+/* PAGE PADDING */
+.page-content { padding-bottom: 5rem; }
+
+/* ADD CLIENT MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28,28,28,0.65);
+  z-index: 200;
+  justify-content: center;
+  align-items: flex-end;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--cream);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px 12px 0 0;
+  padding: 1.5rem 1.2rem 3rem;
+  animation: slideUp 0.28s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 32px; height: 3px;
+  background: rgba(0,0,0,0.12);
+  border-radius: 2px;
+  margin: 0 auto 1.5rem;
+}
+.modal-title {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.modal-title em { font-family: var(--script); color: var(--red); font-size: 1.2em; font-style: normal; }
+.modal-sub { font-size: 0.85rem; font-style: italic; color: var(--gray); margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.35rem;
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  border: 1px solid rgba(193,18,31,0.18);
+  border-radius: 0;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  background: white;
+  color: var(--black);
+  outline: none;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--red); }
+.form-group textarea { resize: none; height: 70px; }
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+/* CLIENT DETAIL SHEET */
+.detail-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28,28,28,0.65);
+  z-index: 200;
+  justify-content: center;
+  align-items: flex-end;
+}
+.detail-sheet.active { display: flex; }
+.detail-panel {
+  background: var(--cream);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px 12px 0 0;
+  padding: 1.5rem 1.2rem 2.5rem;
+  animation: slideUp 0.28s ease;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.detail-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(193,18,31,0.1);
+}
+.detail-avatar {
+  width: 50px; height: 50px;
+  background: var(--pink-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red-deep);
+}
+.detail-name { font-family: var(--display); font-size: 1.2rem; font-weight: 700; }
+.detail-meta { font-size: 0.82rem; color: var(--gray); font-style: italic; }
+
+.measurements-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+.finger-card {
+  background: white;
+  border: 1px solid rgba(193,18,31,0.08);
+  padding: 0.7rem;
+  text-align: center;
+}
+.finger-label {
+  font-family: var(--display);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.3rem;
+}
+.finger-size {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--red);
+}
+.finger-mm {
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-style: italic;
+}
+
+.link-section {
+  background: var(--beige);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.link-label {
+  font-family: var(--display);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+}
+.link-url {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: var(--black);
+  word-break: break-all;
+  margin-bottom: 0.6rem;
+}
+.link-actions { display: flex; gap: 0.5rem; }
+.btn-copy, .btn-share {
+  flex: 1;
+  font-family: var(--display);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-copy { background: var(--black); color: white; }
+.btn-share { background: var(--red); color: white; }
+
+.section-sub {
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin: 1.2rem 0 0.6rem;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">NailFit</div>
+  <div class="topbar-right">
+    <span class="plan-badge">Plan Esencial</span>
+    <div class="topbar-avatar" onclick="toggleMenu()">FR</div>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <!-- GREETING -->
+  <div class="greeting">
+    <p class="greeting-sub">Miércoles, 7 mayo 2025</p>
+    <h1>Hola, <em>Fernanda</em></h1>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-cell">
+      <div class="stat-num">17</div>
+      <div class="stat-label">Clientas</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Medidas</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Pendientes</div>
+    </div>
+  </div>
+
+  <!-- PLAN STATUS -->
+  <div class="plan-bar">
+    <div>
+      <div class="plan-info"><strong>Plan Esencial</strong> · 17/50 clientas</div>
+      <div class="capacity-bar"><div class="capacity-fill"></div></div>
+    </div>
+    <a href="subscription.html" class="upgrade-link">Subir a Pro</a>
+  </div>
+
+  <!-- CLIENT LIST -->
+  <div class="section-header">
+    <h2 class="section-title">Mis <em>clientas</em></h2>
+    <button class="btn-add" onclick="openAdd()">+ Nueva clienta</button>
+  </div>
+
+  <div class="client-list">
+    <!-- Clientas con medidas -->
+    <div class="client-card" onclick="openDetail('Sofia')">
+      <div class="client-avatar">SG</div>
+      <div class="client-info">
+        <div class="client-name">Sofía García</div>
+        <div class="client-meta">sofia.garcia@gmail.com · 55 1234 5678</div>
+      </div>
+      <div class="client-status">
+        <span class="status-pill measured">Medida</span>
+        <button class="link-btn" onclick="copyLink(event, 'sofia')">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="client-card" onclick="openDetail('Valeria')">
+      <div class="client-avatar">VL</div>
+      <div class="client-info">
+        <div class="client-name">Valeria López</div>
+        <div class="client-meta">valeria.l@hotmail.com · 55 9876 5432</div>
+      </div>
+      <div class="client-status">
+        <span class="status-pill measured">Medida</span>
+        <button class="link-btn" onclick="copyLink(event, 'valeria')">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="client-card" onclick="openDetail('Andrea')">
+      <div class="client-avatar">AM</div>
+      <div class="client-info">
+        <div class="client-name">Andrea Martínez</div>
+        <div class="client-meta">andrea.m@outlook.com · 55 5555 1234</div>
+      </div>
+      <div class="client-status">
+        <span class="status-pill pending">Pendiente</span>
+        <button class="link-btn" onclick="copyLink(event, 'andrea')">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="client-card" onclick="openDetail('Camila')">
+      <div class="client-avatar">CR</div>
+      <div class="client-info">
+        <div class="client-name">Camila Rodríguez</div>
+        <div class="client-meta">camila.r@gmail.com · 55 2222 3333</div>
+      </div>
+      <div class="client-status">
+        <span class="status-pill pending">Pendiente</span>
+        <button class="link-btn" onclick="copyLink(event, 'camila')">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="client-card" onclick="openDetail('Daniela')">
+      <div class="client-avatar">DF</div>
+      <div class="client-info">
+        <div class="client-name">Daniela Flores</div>
+        <div class="client-meta">dani.flores@gmail.com · 55 7777 8888</div>
+      </div>
+      <div class="client-status">
+        <span class="status-pill measured">Medida</span>
+        <button class="link-btn" onclick="copyLink(event, 'daniela')">Copiar link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active">
+    <div class="nav-icon">◎</div>
+    <div class="nav-label">Clientas</div>
+  </button>
+  <button class="nav-item" onclick="window.location.href='subscription.html'">
+    <div class="nav-icon">◇</div>
+    <div class="nav-label">Suscripción</div>
+  </button>
+  <button class="nav-item">
+    <div class="nav-icon">◈</div>
+    <div class="nav-label">Medidas</div>
+  </button>
+  <button class="nav-item">
+    <div class="nav-icon">◉</div>
+    <div class="nav-label">Perfil</div>
+  </button>
+</nav>
+
+<!-- ADD CLIENT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title">Nueva <em>clienta</em></h2>
+    <p class="modal-sub">Genera su link de medición al instante.</p>
+    <div class="form-group">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Ana Pérez" id="newName">
+    </div>
+    <div class="form-group">
+      <label>Teléfono (WhatsApp)</label>
+      <input type="tel" placeholder="+52 55 1234 5678" id="newPhone">
+    </div>
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="ana@correo.com" id="newEmail">
+    </div>
+    <div class="form-group">
+      <label>Notas (opcional)</label>
+      <textarea placeholder="Preferencias, alergias, estilo de uña..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="createClient()">Crear clienta y generar link</button>
+    <button style="display:block;width:100%;background:none;border:none;font-family:var(--display);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);padding:0.8rem;cursor:pointer;margin-top:0.5rem;" onclick="closeAdd()">Cancelar</button>
+  </div>
+</div>
+
+<!-- CLIENT DETAIL SHEET -->
+<div class="detail-sheet" id="detailSheet">
+  <div class="detail-panel">
+    <div class="modal-handle"></div>
+
+    <!-- Header -->
+    <div class="detail-header">
+      <div class="detail-avatar" id="detailAvatar">SG</div>
+      <div>
+        <div class="detail-name" id="detailName">Sofía García</div>
+        <div class="detail-meta" id="detailMeta">sofia.garcia@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- Link section -->
+    <div class="link-section">
+      <div class="link-label">Link de medición</div>
+      <div class="link-url" id="detailLink">https://nailfit.app/m/sofia-garcia-x7k2</div>
+      <div class="link-actions">
+        <button class="btn-copy" onclick="copyDetailLink()">Copiar link</button>
+        <button class="btn-share" onclick="shareLink()">Enviar por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- Measurements -->
+    <div id="measuredSection">
+      <p class="section-sub">Medidas — Mano Derecha</p>
+      <div class="measurements-grid">
+        <div class="finger-card">
+          <div class="finger-label">Pulgar</div>
+          <div class="finger-size">XL</div>
+          <div class="finger-mm">18.2 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Índice</div>
+          <div class="finger-size">L</div>
+          <div class="finger-mm">15.4 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Medio</div>
+          <div class="finger-size">L</div>
+          <div class="finger-mm">15.8 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Anular</div>
+          <div class="finger-size">M</div>
+          <div class="finger-mm">14.9 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Meñique</div>
+          <div class="finger-size">S</div>
+          <div class="finger-mm">11.2 mm</div>
+        </div>
+      </div>
+
+      <p class="section-sub">Medidas — Mano Izquierda</p>
+      <div class="measurements-grid">
+        <div class="finger-card">
+          <div class="finger-label">Pulgar</div>
+          <div class="finger-size">XL</div>
+          <div class="finger-mm">17.9 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Índice</div>
+          <div class="finger-size">L</div>
+          <div class="finger-mm">15.1 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Medio</div>
+          <div class="finger-size">L</div>
+          <div class="finger-mm">15.5 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Anular</div>
+          <div class="finger-size">M</div>
+          <div class="finger-mm">14.7 mm</div>
+        </div>
+        <div class="finger-card">
+          <div class="finger-label">Meñique</div>
+          <div class="finger-size">S</div>
+          <div class="finger-mm">11.0 mm</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;padding:0.8rem;background:rgba(193,18,31,0.05);border-left:2px solid var(--red);">
+        <div style="font-family:var(--display);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--pink);margin-bottom:0.3rem;">Notas de la clienta</div>
+        <p style="font-size:0.85rem;font-style:italic;color:var(--gray)">Le gustan las uñas largas, almendradas. Prefiere set completo, no media set.</p>
+      </div>
+    </div>
+
+    <button style="display:block;width:100%;background:none;border:1px solid rgba(0,0,0,0.1);font-family:var(--display);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);padding:0.8rem;cursor:pointer;margin-top:1rem;" onclick="closeDetail()">Cerrar</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" style="
+  position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%);
+  background:var(--black);color:white;
+  font-family:var(--display);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.6rem 1.4rem;
+  opacity:0;transition:opacity 0.3s;
+  pointer-events:none;z-index:999;
+  white-space:nowrap;
+">Link copiado ✦</div>
+
+<script>
+function openAdd() { document.getElementById('addModal').classList.add('active'); }
+function closeAdd() { document.getElementById('addModal').classList.remove('active'); }
+function openDetail(name) {
+  document.getElementById('detailSheet').classList.add('active');
+}
+function closeDetail() { document.getElementById('detailSheet').classList.remove('active'); }
+
+function copyLink(e, client) {
+  e.stopPropagation();
+  navigator.clipboard.writeText('https://nailfit.app/m/' + client + '-x7k2').catch(() => {});
+  showToast('Link copiado ✦');
+}
+function copyDetailLink() {
+  navigator.clipboard.writeText(document.getElementById('detailLink').textContent).catch(() => {});
+  showToast('Link copiado ✦');
+}
+function shareLink() {
+  const link = document.getElementById('detailLink').textContent;
+  window.open('https://wa.me/?text=Hola! Aquí está tu link para tomar tus medidas de press-on: ' + encodeURIComponent(link));
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  setTimeout(() => t.style.opacity = '0', 2200);
+}
+
+function createClient() {
+  const name = document.getElementById('newName').value.trim();
+  if(!name) return;
+  showToast('Clienta creada ✦');
+  closeAdd();
+}
+
+document.querySelectorAll('.modal-overlay, .detail-sheet').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if(e.target === this) { this.classList.remove('active'); }
+  });
+});
+</script>
+</body>
+</html>

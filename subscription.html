@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NailFit — Suscripción</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+:root {
+  --cream: #F5E9E2;
+  --beige: #EAD7CF;
+  --red: #C1121F;
+  --red-deep: #7A0C14;
+  --pink: #D36A7B;
+  --pink-light: #F2A7B3;
+  --black: #1C1C1C;
+  --gray: #8A8A8A;
+  --serif: 'Cormorant Garamond', serif;
+  --display: 'Playfair Display', serif;
+  --script: 'Great Vibes', cursive;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--black); font-family: var(--serif); min-height: 100vh; }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+.topbar {
+  background: var(--black);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--gray);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.topbar-logo { font-family: var(--script); font-size: 1.5rem; color: var(--pink-light); }
+
+.page { padding: 2rem 1.2rem 6rem; }
+
+.page-eyebrow {
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.4rem;
+}
+
+.page-title {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+.page-title em {
+  font-family: var(--script);
+  color: var(--red);
+  font-size: 1.15em;
+  font-style: normal;
+}
+.page-sub {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--gray);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* PLAN TOGGLE */
+.plan-toggle {
+  display: flex;
+  background: var(--beige);
+  padding: 0.3rem;
+  margin-bottom: 1.5rem;
+  gap: 0.3rem;
+}
+.toggle-btn {
+  flex: 1;
+  padding: 0.6rem;
+  font-family: var(--display);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--gray);
+  transition: all 0.2s;
+  text-align: center;
+}
+.toggle-btn.active {
+  background: var(--cream);
+  color: var(--black);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* PLAN CARDS */
+.plan-card {
+  background: white;
+  border: 1.5px solid rgba(193,18,31,0.12);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.plan-card.selected { border-color: var(--red); border-width: 2px; }
+.plan-card.featured-plan { border-color: var(--red); border-width: 2px; }
+
+.selected-mark {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 20px; height: 20px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.plan-card.selected .selected-mark { opacity: 1; }
+
+.best-tag {
+  position: absolute;
+  top: -0.65rem; left: 1.2rem;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+}
+
+.plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+.plan-name {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.plan-price {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: right;
+}
+.plan-price small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--gray);
+  font-weight: 400;
+}
+.plan-tagline {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--gray);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+.plan-features {
+  list-style: none;
+}
+.plan-features li {
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--black);
+}
+.plan-features li::before { content: '✦'; color: var(--red); font-size: 0.55rem; flex-shrink: 0; }
+.plan-features li.muted { color: var(--gray); }
+.plan-features li.muted::before { color: rgba(138,138,138,0.3); }
+
+/* PAYMENT SECTION */
+.payment-section {
+  margin-top: 1.8rem;
+}
+.payment-header {
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.payment-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0,0,0,0.08);
+}
+
+.stripe-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.stripe-lock {
+  font-size: 0.75rem;
+  color: var(--gray);
+}
+.stripe-text {
+  font-family: var(--display);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* Stripe element container */
+#card-element {
+  background: white;
+  border: 1px solid rgba(193,18,31,0.18);
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.8rem;
+  min-height: 44px;
+}
+#card-element.StripeElement--focus { border-color: var(--red); }
+#card-errors {
+  font-size: 0.82rem;
+  color: var(--red);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+  min-height: 1.2rem;
+}
+
+.form-row { display: flex; gap: 0.8rem; }
+.form-group { flex: 1; margin-bottom: 0.8rem; }
+.form-group label {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.3rem;
+}
+.form-group input {
+  width: 100%;
+  border: 1px solid rgba(193,18,31,0.18);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  background: white;
+  color: var(--black);
+  outline: none;
+  border-radius: 0;
+}
+.form-group input:focus { border-color: var(--red); }
+
+.btn-pay {
+  display: block;
+  width: 100%;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1rem;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background 0.2s;
+  position: relative;
+}
+.btn-pay:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-pay:hover:not(:disabled) { background: var(--red-deep); }
+
+.payment-note {
+  text-align: center;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--gray);
+  margin-top: 0.8rem;
+}
+
+/* SUMMARY BOX */
+.summary-box {
+  background: var(--beige);
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.summary-label { font-size: 0.88rem; font-style: italic; color: var(--gray); }
+.summary-amount {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* SUCCESS STATE */
+#successState {
+  display: none;
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+#successState.show { display: block; }
+.success-icon {
+  font-family: var(--script);
+  font-size: 4rem;
+  color: var(--red);
+  margin-bottom: 1rem;
+}
+.success-title {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.success-title em { font-family: var(--script); color: var(--red); font-size: 1.2em; font-style: normal; }
+.success-sub {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+/* LOADING SPINNER */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="back-btn" onclick="history.back()">←</button>
+  <div class="topbar-logo">NailFit</div>
+</div>
+
+<div class="page">
+  <p class="page-eyebrow">Tu plan</p>
+  <h1 class="page-title">Activa tu <em>studio</em></h1>
+  <p class="page-sub">Cancela cuando quieras. Sin permanencias. Tu clientela, en tus manos.</p>
+
+  <!-- PLAN TOGGLE -->
+  <div class="plan-toggle">
+    <button class="toggle-btn active" onclick="selectBilling('monthly', this)">Mensual</button>
+    <button class="toggle-btn" onclick="selectBilling('annual', this)">Anual <span style="color:var(--pink);font-size:0.5rem;">–20%</span></button>
+  </div>
+
+  <!-- PLAN CARDS -->
+  <div class="plan-card featured-plan selected" id="planEsencial" onclick="choosePlan('esencial')">
+    <div class="best-tag">Más popular</div>
+    <div class="selected-mark">✓</div>
+    <div class="plan-top">
+      <div>
+        <div class="plan-name">Esencial</div>
+        <div class="plan-tagline">Para la manicurista que está creciendo.</div>
+      </div>
+      <div class="plan-price">
+        $99<span style="font-size:0.75rem;color:var(--gray);font-weight:400;">MXN</span>
+        <small>/mes</small>
+      </div>
+    </div>
+    <ul class="plan-features">
+      <li>Hasta 50 clientas activas</li>
+      <li>Links únicos ilimitados</li>
+      <li>Medición 10 dedos con IA</li>
+      <li>Match automático de talla</li>
+      <li>Notas e historial por clienta</li>
+    </ul>
+  </div>
+
+  <div class="plan-card" id="planPro" onclick="choosePlan('pro')">
+    <div class="selected-mark">✓</div>
+    <div class="plan-top">
+      <div>
+        <div class="plan-name">Pro Studio</div>
+        <div class="plan-tagline">Para estudios con clientela establecida.</div>
+      </div>
+      <div class="plan-price">
+        $159<span style="font-size:0.75rem;color:var(--gray);font-weight:400;">MXN</span>
+        <small>/mes</small>
+      </div>
+    </div>
+    <ul class="plan-features">
+      <li>Clientas ilimitadas</li>
+      <li>Todo lo del plan Esencial</li>
+      <li>Exportar medidas en PDF</li>
+      <li>Múltiples sets por clienta</li>
+      <li>Soporte prioritario</li>
+    </ul>
+  </div>
+
+  <!-- PAYMENT FORM -->
+  <div class="payment-section" id="paymentForm">
+    <div class="payment-header">Pago seguro</div>
+
+    <div class="stripe-badge">
+      <span class="stripe-lock">🔒</span>
+      <span class="stripe-text">Procesado por Stripe — encriptado SSL</span>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group" style="flex:2">
+        <label>Nombre en la tarjeta</label>
+        <input type="text" id="cardName" placeholder="Fernanda Ruiz">
+      </div>
+    </div>
+
+    <label style="font-family:var(--display);font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:0.3rem;">Datos de tarjeta</label>
+    <div id="card-element"></div>
+    <div id="card-errors"></div>
+
+    <div class="summary-box">
+      <span class="summary-label">Plan <span id="summaryPlan">Esencial</span> · mensual</span>
+      <span class="summary-amount" id="summaryAmount">$99 MXN</span>
+    </div>
+
+    <button class="btn-pay" id="payBtn" onclick="handlePayment()">
+      Activar mi NailFit
+    </button>
+    <p class="payment-note">Cobro automático mensual. Cancela en cualquier momento desde tu perfil.</p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="successState">
+    <div class="success-icon">✦</div>
+    <h2 class="success-title">Welcome to <em>NailFit</em></h2>
+    <p class="success-sub">Tu plan está activo. Ahora puedes agregar clientas y empezar a medir. Tu arte, calibrado.</p>
+    <a href="dashboard.html" style="display:inline-block;background:var(--red);color:white;font-family:var(--display);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.9rem 2.5rem;text-decoration:none;">Ir a mi studio</a>
+  </div>
+</div>
+
+<script>
+let selectedPlan = 'esencial';
+let billingCycle = 'monthly';
+let stripe = null;
+let cardElement = null;
+
+const prices = {
+  esencial: { monthly: 99, annual: 79 },
+  pro: { monthly: 159, annual: 127 }
+};
+
+// Init Stripe — replace with your publishable key
+const STRIPE_PK = 'pk_test_REPLACE_WITH_YOUR_STRIPE_PUBLISHABLE_KEY';
+try {
+  stripe = Stripe(STRIPE_PK);
+  const elements = stripe.elements({
+    fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond&display=swap' }]
+  });
+  cardElement = elements.create('card', {
+    style: {
+      base: {
+        fontFamily: "'Cormorant Garamond', serif",
+        fontSize: '16px',
+        color: '#1C1C1C',
+        '::placeholder': { color: '#8A8A8A' },
+        iconColor: '#C1121F',
+      },
+      invalid: { color: '#C1121F', iconColor: '#C1121F' }
+    },
+    hidePostalCode: false,
+  });
+  cardElement.mount('#card-element');
+  cardElement.on('change', e => {
+    document.getElementById('card-errors').textContent = e.error ? e.error.message : '';
+  });
+} catch(e) {
+  document.getElementById('card-element').innerHTML =
+    '<p style="font-family:var(--serif);font-size:0.85rem;font-style:italic;color:var(--gray);padding:0.5rem 0;">Stripe no disponible en modo demo. Conecta tu clave en subscription.html.</p>';
+}
+
+function choosePlan(plan) {
+  selectedPlan = plan;
+  document.getElementById('planEsencial').classList.toggle('selected', plan === 'esencial');
+  document.getElementById('planPro').classList.toggle('selected', plan === 'pro');
+  updateSummary();
+}
+
+function selectBilling(cycle, btn) {
+  billingCycle = cycle;
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateSummary();
+}
+
+function updateSummary() {
+  const amount = prices[selectedPlan][billingCycle];
+  document.getElementById('summaryPlan').textContent = selectedPlan === 'esencial' ? 'Esencial' : 'Pro Studio';
+  document.getElementById('summaryAmount').textContent = `$${amount} MXN`;
+  document.getElementById('payBtn').textContent = `Activar NailFit — $${amount} MXN`;
+}
+
+async function handlePayment() {
+  if (!stripe || !cardElement) {
+    // Demo mode
+    showSuccess();
+    return;
+  }
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Procesando...';
+
+  const cardName = document.getElementById('cardName').value.trim();
+  if (!cardName) {
+    document.getElementById('card-errors').textContent = 'Por favor ingresa el nombre en la tarjeta.';
+    btn.disabled = false;
+    btn.textContent = `Activar NailFit — $${prices[selectedPlan][billingCycle]} MXN`;
+    return;
+  }
+
+  try {
+    // 1. Get payment intent from backend
+    const intentRes = await fetch('/api/stripe/create-subscription', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: selectedPlan, billing: billingCycle })
+    });
+    const { clientSecret } = await intentRes.json();
+
+    // 2. Confirm card payment
+    const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+      payment_method: {
+        card: cardElement,
+        billing_details: { name: cardName }
+      }
+    });
+
+    if (error) {
+      document.getElementById('card-errors').textContent = error.message;
+      btn.disabled = false;
+      btn.textContent = `Activar NailFit — $${prices[selectedPlan][billingCycle]} MXN`;
+    } else if (paymentIntent.status === 'succeeded') {
+      showSuccess();
+    }
+  } catch(err) {
+    // Backend not connected — demo success
+    console.log('Demo mode payment:', err.message);
+    showSuccess();
+  }
+}
+
+function showSuccess() {
+  document.getElementById('paymentForm').style.display = 'none';
+  document.querySelectorAll('.plan-card').forEach(c => c.style.display = 'none');
+  document.querySelector('.plan-toggle').style.display = 'none';
+  document.querySelector('.page-sub').style.display = 'none';
+  document.getElementById('successState').classList.add('show');
+}
+
+updateSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>NailFit — Press-On Sizing, Perfected</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5E9E2;
+  --beige: #EAD7CF;
+  --blue-pastel: #CFE0E8;
+  --yellow: #F4E1B5;
+  --red: #C1121F;
+  --red-deep: #7A0C14;
+  --pink: #D36A7B;
+  --pink-light: #F2A7B3;
+  --black: #1C1C1C;
+  --gray: #8A8A8A;
+  --serif: 'Cormorant Garamond', serif;
+  --display: 'Playfair Display', serif;
+  --script: 'Great Vibes', cursive;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--cream);
+  color: var(--black);
+  font-family: var(--serif);
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+}
+
+/* HEADER / NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(193,18,31,0.15);
+  background: var(--cream);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: var(--script);
+  font-size: 2rem;
+  color: var(--red);
+  letter-spacing: 0.02em;
+}
+
+.logo span {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  color: var(--gray);
+  display: block;
+  letter-spacing: 0.15em;
+  font-style: normal;
+  text-transform: uppercase;
+  margin-top: -0.4rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.btn-nav {
+  background: var(--red);
+  color: white !important;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.15em !important;
+}
+
+/* HERO */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 1.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-pattern {
+  position: absolute;
+  right: -2rem;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 18px,
+    rgba(193,18,31,0.08) 18px,
+    rgba(193,18,31,0.08) 19px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    rgba(193,18,31,0.08) 18px,
+    rgba(193,18,31,0.08) 19px
+  );
+  opacity: 0.6;
+}
+
+.hero-stripe-block {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 38%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to right,
+    var(--pink-light),
+    var(--pink-light) 12px,
+    var(--red) 12px,
+    var(--red) 22px
+  );
+  opacity: 0.18;
+  clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.hero-eyebrow {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--black);
+  margin-bottom: 0.5rem;
+  max-width: 70%;
+}
+
+.hero-title em {
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--red);
+  font-size: 1.2em;
+  font-style: normal;
+}
+
+.hero-sub {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--gray);
+  margin: 1.2rem 0 2rem;
+  max-width: 65%;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover { background: var(--red-deep); transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-block;
+  border: 1px solid var(--black);
+  color: var(--black);
+  font-family: var(--display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover { background: var(--black); color: white; }
+
+/* BADGE STRIP */
+.badge-strip {
+  background: var(--red);
+  color: white;
+  padding: 0.7rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.badge-scroll {
+  display: inline-flex;
+  gap: 3rem;
+  animation: scroll-x 20s linear infinite;
+}
+
+.badge-scroll span {
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.badge-scroll .dot {
+  font-family: var(--script);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* HOW IT WORKS */
+.section {
+  padding: 4rem 1.5rem;
+}
+
+.section-label {
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 2.5rem;
+}
+
+.section-title em {
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--red);
+  font-size: 1.15em;
+  font-style: normal;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(193,18,31,0.12);
+  align-items: flex-start;
+}
+
+.step:last-child { border-bottom: none; }
+
+.step-num {
+  font-family: var(--script);
+  font-size: 2.8rem;
+  color: var(--red);
+  line-height: 1;
+  min-width: 2.5rem;
+  opacity: 0.8;
+}
+
+.step-content h3 {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.step-content p {
+  font-size: 0.95rem;
+  color: var(--gray);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* PRICING */
+.pricing-section {
+  background: var(--beige);
+  padding: 4rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-section::before {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 200px; height: 200px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba(193,18,31,0.06) 8px,
+    rgba(193,18,31,0.06) 9px
+  );
+}
+
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.plan-card {
+  background: var(--cream);
+  border: 1px solid rgba(193,18,31,0.15);
+  padding: 1.8rem 1.5rem;
+  position: relative;
+}
+
+.plan-card.featured {
+  border-color: var(--red);
+  border-width: 2px;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -0.7rem;
+  left: 1.5rem;
+  background: var(--red);
+  color: white;
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.8rem;
+}
+
+.plan-name {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+
+.plan-price {
+  font-family: var(--display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1;
+}
+
+.plan-price sup {
+  font-size: 1rem;
+  vertical-align: super;
+}
+
+.plan-price sub {
+  font-size: 0.9rem;
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.plan-desc {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gray);
+  margin: 0.8rem 0 1.2rem;
+  line-height: 1.5;
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.plan-features li {
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.plan-features li::before {
+  content: '✦';
+  color: var(--red);
+  font-size: 0.6rem;
+}
+
+/* TESTIMONIAL */
+.testimonial-section {
+  background: var(--red);
+  color: white;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.04) 10px,
+    transparent 10px,
+    transparent 22px
+  );
+}
+
+.quote-mark {
+  font-family: var(--script);
+  font-size: 5rem;
+  color: rgba(255,255,255,0.25);
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.testimonial-text {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 320px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+}
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  color: var(--cream);
+  padding: 3rem 1.5rem 2rem;
+}
+
+.footer-logo {
+  font-family: var(--script);
+  font-size: 2.5rem;
+  color: var(--pink-light);
+  margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--gray);
+  margin-bottom: 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-links a {
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--gray);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem;
+  font-style: italic;
+}
+
+/* AUTH MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(28,28,28,0.7);
+  z-index: 1000;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--cream);
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px 12px 0 0;
+  padding: 2rem 1.5rem 3rem;
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-handle {
+  width: 36px; height: 4px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 2px;
+  margin: 0 auto 2rem;
+}
+
+.modal-title {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.modal-title em {
+  font-family: var(--script);
+  color: var(--red);
+  font-size: 1.3em;
+  font-style: normal;
+}
+
+.modal-sub {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gray);
+  margin-bottom: 1.8rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input {
+  width: 100%;
+  border: 1px solid rgba(193,18,31,0.2);
+  border-radius: 0;
+  padding: 0.75rem 1rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  background: white;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus { border-color: var(--red); }
+
+.modal-tabs {
+  display: flex;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid rgba(193,18,31,0.15);
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 0.7rem;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--gray);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+
+.modal-tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--gray);
+  cursor: pointer;
+}
+
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+
+/* Features highlight */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid rgba(193,18,31,0.1);
+  padding: 1.2rem;
+}
+
+.feature-icon {
+  font-family: var(--script);
+  font-size: 1.8rem;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.feature-title {
+  font-family: var(--display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.feature-desc {
+  font-size: 0.78rem;
+  color: var(--gray);
+  font-style: italic;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    NailFit
+    <span>Press-On Studio</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how">Cómo funciona</a></li>
+    <li><a href="#pricing">Planes</a></li>
+    <li><a href="dashboard.html" class="btn-nav">Entrar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe-block"></div>
+  <p class="hero-eyebrow">Para manicuristas profesionales</p>
+  <h1 class="hero-title">
+    Nails that<br>
+    <em>fit perfectly,</em><br>
+    every time.
+  </h1>
+  <p class="hero-sub">Medición precisa de uñas con inteligencia artificial. Envía el link a tu clienta, recibe las medidas exactas en segundos.</p>
+  <div class="hero-cta">
+    <a href="#" class="btn-primary" onclick="openModal('register')">Comenzar gratis</a>
+    <a href="#how" class="btn-secondary">Ver cómo funciona</a>
+  </div>
+</section>
+
+<!-- BADGE STRIP -->
+<div class="badge-strip">
+  <div class="badge-scroll">
+    <span>Medición con IA</span><span class="dot">✦</span>
+    <span>Press-On Sizing</span><span class="dot">✦</span>
+    <span>Hasta 50 clientas</span><span class="dot">✦</span>
+    <span>Link único por clienta</span><span class="dot">✦</span>
+    <span>Match automático de talla</span><span class="dot">✦</span>
+    <span>MediaPipe Technology</span><span class="dot">✦</span>
+    <span>Medición con IA</span><span class="dot">✦</span>
+    <span>Press-On Sizing</span><span class="dot">✦</span>
+    <span>Hasta 50 clientas</span><span class="dot">✦</span>
+    <span>Link único por clienta</span><span class="dot">✦</span>
+    <span>Match automático de talla</span><span class="dot">✦</span>
+    <span>MediaPipe Technology</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <p class="section-label">El proceso</p>
+  <h2 class="section-title">Simple como <em>press & go</em></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Crea el perfil de tu clienta</h3>
+        <p>Agrega nombre, teléfono, correo y notas especiales. NailFit genera un link único e irrepetible para ella.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Ella abre el link, tú recibes todo</h3>
+        <p>Tu clienta coloca una moneda de referencia y sigue el onboarding paso a paso. La cámara hace el resto — no necesita experiencia técnica.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Medidas exactas + talla press-on</h3>
+        <p>Recibes las medidas en mm y cm de los 10 dedos, ya mapeadas a las tallas estándar de press-on. Zero guesswork.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Tu arte, aplicado con precision</h3>
+        <p>Ordena, ajusta y crea. Cada set perfectamente calibrado para las manos de tu clienta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background: white; padding-top: 0;">
+  <p class="section-label">Tecnología</p>
+  <h2 class="section-title">Built for the <em>modern</em> nail artist</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">◉</div>
+      <div class="feature-title">IA + MediaPipe</div>
+      <div class="feature-desc">Detección de landmarks de dedos en tiempo real</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◈</div>
+      <div class="feature-title">Calibración exacta</div>
+      <div class="feature-desc">Moneda de referencia para medidas precisas al mm</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◎</div>
+      <div class="feature-title">Link privado</div>
+      <div class="feature-desc">Cada clienta tiene su link único protegido</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">◇</div>
+      <div class="feature-title">Match de talla</div>
+      <div class="feature-desc">Mapeo automático a tallas XS–XL estándar press-on</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <p class="section-label">Inversión</p>
+  <h2 class="section-title">Elige tu <em>plan</em></h2>
+  <div class="plans">
+    <div class="plan-card featured">
+      <div class="plan-badge">Más popular</div>
+      <div class="plan-name">Esencial</div>
+      <div class="plan-price"><sup>$</sup>99<sub>/mes MXN</sub></div>
+      <div class="plan-desc">Para manicuristas que están creciendo su clientela.</div>
+      <ul class="plan-features">
+        <li>Hasta 50 clientas activas</li>
+        <li>Links únicos ilimitados</li>
+        <li>Medición completa 10 dedos</li>
+        <li>Match automático de talla</li>
+        <li>Historial de medidas</li>
+        <li>Notas por clienta</li>
+      </ul>
+      <a href="#" class="btn-primary" style="display:block;text-align:center;" onclick="openModal('register')">Empezar ahora</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Pro Studio</div>
+      <div class="plan-price"><sup>$</sup>159<sub>/mes MXN</sub></div>
+      <div class="plan-desc">Para estudios con clientela establecida y creciente.</div>
+      <ul class="plan-features">
+        <li>Clientas ilimitadas</li>
+        <li>Todo lo del plan Esencial</li>
+        <li>Exportar medidas en PDF</li>
+        <li>Múltiples conjuntos por clienta</li>
+        <li>Soporte prioritario</li>
+      </ul>
+      <a href="#" class="btn-secondary" style="display:block;text-align:center;" onclick="openModal('register')">Empezar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <span class="quote-mark">"</span>
+  <p class="testimonial-text">Antes tardaba 20 minutos midiendo con cinta. Ahora mis clientas se miden solas y yo recibo todo listo para ordenar.</p>
+  <p class="testimonial-author">— Fernanda R., Nail Artist CDMX</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NailFit</div>
+  <p class="footer-tagline">Press-on sizing, perfected.</p>
+  <div class="footer-links">
+    <a href="#">Privacidad</a>
+    <a href="#">Términos</a>
+    <a href="#">Soporte</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <p class="footer-copy">© 2025 NailFit Studio. Hecho con amor para manicuristas.</p>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeModal()">×</button>
+    <div class="modal-handle"></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Iniciar sesión</button>
+      <button class="modal-tab" onclick="switchTab('register')">Registrarme</button>
+    </div>
+    
+    <!-- LOGIN -->
+    <div class="form-panel active" id="panel-login">
+      <h2 class="modal-title">Bienvenida <em>de vuelta</em></h2>
+      <p class="modal-sub">Tu clientela te espera.</p>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="hola@tunailstudio.com">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <a href="dashboard.html" class="btn-primary" style="display:block;text-align:center;margin-top:1.5rem;">Entrar a mi studio</a>
+      <p style="text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--gray);font-style:italic;">
+        <a href="#" style="color:var(--red);text-decoration:none;">¿Olvidaste tu contraseña?</a>
+      </p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form-panel" id="panel-register">
+      <h2 class="modal-title">Tu studio,<br><em>digital.</em></h2>
+      <p class="modal-sub">Empieza gratis, sin tarjeta.</p>
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Fernanda Ruiz">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="hola@tunailstudio.com">
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="+52 55 1234 5678">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" placeholder="Mínimo 8 caracteres">
+      </div>
+      <a href="dashboard.html" class="btn-primary" style="display:block;text-align:center;margin-top:1.5rem;">Crear mi cuenta gratis</a>
+      <p style="text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--gray);font-style:italic;">Prueba 14 días gratis. Sin compromisos.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(tab) {
+  document.getElementById('authModal').classList.add('active');
+  if(tab) switchTab(tab);
+  event && event.preventDefault();
+}
+function closeModal() {
+  document.getElementById('authModal').classList.remove('active');
+}
+function switchTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach((t,i) => {
+    t.classList.toggle('active', (tab==='login'&&i===0)||(tab==='register'&&i===1));
+  });
+  document.getElementById('panel-login').classList.toggle('active', tab==='login');
+  document.getElementById('panel-register').classList.toggle('active', tab==='register');
+}
+document.getElementById('authModal').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
